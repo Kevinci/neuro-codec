@@ -1,0 +1,14 @@
+[package]
+name = "neuroaudio-core"
+description = "Core data structures and binary container I/O for the NeuroAudio Format (.naf)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+# Intentionally empty — see docs/architecture.md, decision D2.
+
+[lints]
+workspace = true

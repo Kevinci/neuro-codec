@@ -1,0 +1,48 @@
+[workspace]
+resolver = "3"
+members = [
+    "core",
+    "codec",
+    "model",
+    "model-linear",
+    "model-mlp",
+    "stream",
+    "player",
+    "cli",
+    "tests",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT OR Apache-2.0"
+authors = ["NeuroAudio contributors"]
+
+[workspace.dependencies]
+# Internal crates. Everything depends on `core`; nothing depends on `cli`.
+neuroaudio-core = { path = "core", version = "0.1.0" }
+neuroaudio-codec = { path = "codec", version = "0.1.0" }
+neuroaudio-model = { path = "model", version = "0.1.0" }
+neuroaudio-model-linear = { path = "model-linear", version = "0.1.0" }
+neuroaudio-model-mlp = { path = "model-mlp", version = "0.1.0" }
+neuroaudio-stream = { path = "stream", version = "0.1.0" }
+neuroaudio-player = { path = "player", version = "0.1.0" }
+
+# Third-party dependencies are confined to the CLI (see docs/architecture.md,
+# decision D2: the library crates stay dependency-free). Exception: cpal is
+# available to `player` behind its off-by-default `output` feature (D13).
+clap = { version = "4", features = ["derive"] }
+hound = "3.5"
+anyhow = "1"
+cpal = "0.15"
+# Multi-format audio decoding for the CLI's `encode` input (m4a/AAC/ALAC,
+# mp3, flac, ogg). Pure Rust, no system codecs. WAV stays on hound.
+symphonia = { version = "0.5", features = ["aac", "alac", "isomp4", "mp3", "flac", "ogg", "vorbis"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[profile.release]
+lto = "thin"

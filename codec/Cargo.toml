@@ -1,0 +1,17 @@
+[package]
+name = "neuroaudio-codec"
+description = "Codec abstraction (encoder/decoder traits, registry) and reference codecs for the NeuroAudio Format"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+neuroaudio-core = { workspace = true }
+neuroaudio-model = { workspace = true }
+neuroaudio-model-linear = { workspace = true }
+neuroaudio-model-mlp = { workspace = true }
+
+[lints]
+workspace = true

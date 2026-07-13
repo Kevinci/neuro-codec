@@ -1,0 +1,15 @@
+[package]
+name = "neuroaudio-stream"
+description = "Progressive layer streaming and incremental decoding for the NeuroAudio Format"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+neuroaudio-core = { workspace = true }
+neuroaudio-codec = { workspace = true }
+
+[lints]
+workspace = true

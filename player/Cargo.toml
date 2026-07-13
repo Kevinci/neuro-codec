@@ -1,0 +1,24 @@
+[package]
+name = "neuroaudio-player"
+description = "Reference playback API for the NeuroAudio Format"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+neuroaudio-core = { workspace = true }
+neuroaudio-codec = { workspace = true }
+neuroaudio-stream = { workspace = true }
+
+# The one feature-gated exception to decision D2 (dependency-free library
+# crates): real audio output needs an OS audio backend. Off by default;
+# only binaries that opt in (the CLI) pull cpal.
+cpal = { workspace = true, optional = true }
+
+[features]
+output = ["dep:cpal"]
+
+[lints]
+workspace = true

@@ -1,0 +1,25 @@
+# Build output
+/target
+
+# macOS
+.DS_Store
+
+# Demo/benchmark scratch output
+/demo-out
+
+# JetBrains IDE
+/.idea/
+*.iml
+
+# Audio artifacts are NOT committed: they are either generated outputs or
+# third-party / copyrighted material. Only the project's own synthesized
+# test sample (needed by the test suite) is whitelisted below.
+*.naf
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.flac
+!examples/philipp_reis_phrase.wav
+!examples/philipp_reis_phrase.m4a

@@ -1,0 +1,18 @@
+[package]
+name = "neuroaudio-model-linear"
+description = "First learned NeuroAudio model: a linear (PCA) autoencoder and on-device model store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+neuroaudio-core = { workspace = true }
+neuroaudio-model = { workspace = true }
+# Intentionally no ML framework: the first learned model is dependency-free
+# (see docs/architecture.md, decision D15). Deeper models arrive as separate
+# candle/ONNX adapter crates behind the same NeuralEncoder/NeuralDecoder.
+
+[lints]
+workspace = true

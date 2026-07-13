@@ -1,0 +1,30 @@
+[package]
+name = "neuroaudio-tests"
+description = "Workspace-level integration tests and benchmarks spanning core, codec, stream and player"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+neuroaudio-core = { workspace = true }
+neuroaudio-codec = { workspace = true }
+neuroaudio-model = { workspace = true }
+neuroaudio-model-linear = { workspace = true }
+neuroaudio-stream = { workspace = true }
+neuroaudio-player = { workspace = true }
+
+[dev-dependencies]
+# Dev-dependencies only, never shipped — decision D2 concerns runtime
+# dependencies of the library crates, not the test harness.
+criterion = "0.5"
+hound = { workspace = true }
+
+[[bench]]
+name = "codec_throughput"
+harness = false
+
+[lints]
+workspace = true

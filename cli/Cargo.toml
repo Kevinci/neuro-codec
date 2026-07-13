@@ -1,0 +1,34 @@
+[package]
+name = "neuroaudio-cli"
+description = "Command-line tools for the NeuroAudio Format (naf)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+# Two thin binaries over one library — same tool, two names.
+[[bin]]
+name = "naf"
+path = "src/main.rs"
+
+# Full project name, per the Milestone 6 spec (`neuroaudio encode …`).
+[[bin]]
+name = "neuroaudio"
+path = "src/bin/neuroaudio.rs"
+
+[dependencies]
+neuroaudio-core = { workspace = true }
+neuroaudio-codec = { workspace = true }
+neuroaudio-model = { workspace = true }
+neuroaudio-model-linear = { workspace = true }
+neuroaudio-model-mlp = { workspace = true }
+neuroaudio-stream = { workspace = true }
+neuroaudio-player = { workspace = true, features = ["output"] }
+anyhow = { workspace = true }
+clap = { workspace = true }
+hound = { workspace = true }
+symphonia = { workspace = true }
+
+[lints]
+workspace = true
